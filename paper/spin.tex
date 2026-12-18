@@ -1,0 +1,114 @@
+\section{A spectral line hidden throughout a coupling box}\label{spin}
+
+We give the proof of Theorem~\ref{affine} in three steps. A machine turns biased bits into a halting probability. Local reversible moves put its history on a path. Finally a spin flip assigns each infinite path the same mass at a prescribed energy. The randomness in this description comes from decomposing a spectral measure.
+
+\subsection{One machine for all the couplings}
+
+Fix $k$ and let $p=(p_1,\dots,p_k)\in(0,1)^k$. A machine receives one fresh bit at every tape step, cycling through the $k$ sources. It can request a draw from any given source by ignoring intervening bits. A stay instruction can store the requested bit before using it. Future bits retain their source laws after any such finite, adaptive choice.
+
+\begin{lem}[Halting with biased sources]\label{lottery}
+There is one ordinary one-sided tape machine, independent of $p$, whose probability $R(p)$ of eventually stopping satisfies
+\begin{equation}\label{lotterydegree}
+        0<R(p)<1,\qquad p\oplus R(p)\degq p'.
+\end{equation}
+Its probabilities of stopping by a finite deadline are uniformly computable from $p$.
+\end{lem}
+\begin{proof}
+We give the reduction from \cite[\S\S4 and 8]{Observers} to specify which program may depend on $p$. From disjoint pairs of source one discard equal pairs and use the order of each unequal pair as a fair bit. Count the initial ones before a zero. Almost surely this selects a nonnegative integer $e$ with probability $w_e=2^{-e-1}$. Run program $e$ of a universal interpreter for machines with the given sources. Invalid codes loop. Include codes for immediate stopping and endless looping, giving strict bounds on $R$ independent of the biases.
+
+The probability $F_t$ of stopping by step $t$ is a finite tree sum. It increases to $R$, so the strict lower cut of $R$ is enumerable in $p$ by searching for $F_t>r$ at each rational $r$. The oracle $p'$ decides these searches and computes $R$ as well as $p$.
+
+Conversely fix $p$. An ordinary program can simulate a machine with an oracle for the binary digits of $p$ at a total risk of at most $1/8$. Include the finitely many dyadic coordinates and their terminating expansions in the simulating program. At query $j\ge1$ to a nondyadic coordinate, use refinements $m=1,2,\ldots$. At refinement $m$ draw enough new bits that the sample mean differs from the bias by more than $2^{-m}$ with probability at most $2^{-j-m}/8$. The variance bound $1/(4N)$ for $N$ draws suffices, also conditional on the past. Wait until the closed interval of that radius about the mean lies strictly inside one cell of the required binary grid. On the event that every interval contains the bias, each requested bit is found correctly after finite time. Summing over $j,m$ bounds the risk even on an unbounded run.
+
+For an input $a$ to the relative halting problem choose the index $e=e(a)$ of this simulator, stopping on simulated halting. With the finite dyadic advice fixed, the index is computable from $a$. Its conditional stopping probability is at least $7/8$ on yes inputs and at most $1/8$ on no inputs. Using $p\oplus R$ find a deadline with $R-F_t<w_e/8$ by dovetailing strict comparisons. Compute the joint probability of selecting $e$ and stopping by that deadline, divided by $w_e$. The loss in this conditional probability is less than $1/8$, so comparison with $1/2$ decides the input. Only the choice of the witnessing program uses the advice. The interpreter has the same law of indices for every $p$.
+\end{proof}
+
+\subsection{An undirected path of local moves}\label{path}
+
+A Hermitian hopping matrix allows every move in reverse. We require that the entire component reached from the initial state be a single path once the data bits are fixed. We use a history record as in Bennett \cite{Bennett}. Weighted propagation on computation histories is studied in \cite{BC,CLN}.
+
+Use separate tracks for work, history and a mobile control called the carrier. A mark on one work square carries the simulated machine state. A permanent flag marks the left endpoint $0$ of the simulated tape. At simulated time $t$, history squares $0,\ldots,t-1$ are filled, the mark is at some $j\le t$ on the nonnegative half-line, and the carrier is at $t$ in boundary mode $B$. Initially all nonblank symbols are at $0$. The source phase $1+(t\bmod k)$ travels in every mode and advances only on re-entry to $B$. The following are elementary moves.
+
+\begin{enumerate}[label=\arabic*.]
+\item At $B$ on empty history, read the bit $b$ of the current source at that site and switch in place to the leftward mode $L(b)$.
+\item On an unmarked square move $L(b)$ left, requiring filled history at the arrival square. On the mark at $j$, if the simulated state is halting, apply a terminal test with no outgoing move. Otherwise execute the simulated step. Rewrite the letter, move the mark by $d\in\{-1,0,1\}$ respecting the flag and checking that a different destination is unmarked. Switch at $j$ to return mode $D_{\rm ret}(u)$. The token $u$ contains the old state, old letter, $b$ and the flag, hence determines the new letter, new state and $d=d(u)$.
+\item At position $i$ on filled history, move the returning carrier right one square subject to the guard
+\begin{equation}\label{guard}
+                     \text{there is no mark at }i+1+d(u).
+\end{equation}
+At empty history write $u$ there, move one square right onto empty history and enter $B$ with the advanced phase.
+\end{enumerate}
+
+\begin{lem}[Unique neighbours]\label{pathlemma}
+For any fixed assignment of data bits the undirected component of the initial configuration is a ray, or a finite path ending in a terminal test. The test is reached exactly on halting.
+\end{lem}
+\begin{proof}
+In mode $B$ the only possible predecessor is fixed by the token immediately to the left and the preceding phase. At the root there is no such token. On empty history $L(b)$ comes only from the read, and on filled history only from a leftward move starting to the right.
+
+A return state at $i$ can be the result of a turn only if the mark is at $i+d(u)$. There the token recovers all overwritten information. A competing predecessor one square to the left would violate \eqref{guard}. Farther along the return, the mark remains at $j+d(u)$, so the turn inverse is impossible and the preceding rightward move is allowed. This also covers a turn on the empty boundary itself. Forward moves are deterministic for the given bits. Each sweep is finite, the modes distinguish its two directions and the growing history prevents a repeated configuration across sweeps. A simulated halt is detected on the next leftward sweep.
+\end{proof}
+
+All tests use a window contained in $[-2,2]$ about the departing carrier. The left endpoint is part of the initial excitation. The interaction repeats at every site of the full line.
+
+\subsection{Affine matrix entries and a positive Hamiltonian}\label{operator}
+
+At each site put $k$ data qubits beside the preceding tracks. The vacuum $\Omega$ has all data in $\ket0$ and blank tracks. A Hermitian one-site operator $O$ exchanges the blank track symbol with the initial symbol bearing the flag, mark and boundary carrier, is zero on other track symbols and leaves data untouched. Thus $\ip{\Omega}{O\Omega}=0$ and $\norm{O\Omega}=1$.
+
+There are two disjoint sorts of carrier symbols, normal ones as above and symbols for the output of a constraint. In the sector of one carrier let $D$ map normal configurations to constraint configurations. For source and destination track words $s,v$ use the row
+\begin{equation}\label{row}
+                  \bra v-q\bra s,\qquad q=1/2 .
+\end{equation}
+It acts identically on data except at a read of source $i$ with outcome $b$, when we tensor it with the corresponding one-qubit bra
+\begin{equation}\label{bras}
+           \bra{u_{i,0}}=(1,x_i),\qquad
+           \bra{u_{i,1}}=(-x_i,1),\qquad 1/3<x_i<2/3 .
+\end{equation}
+Use just $\bra s$ at a terminal test. A free endpoint would leave an unwanted solution of all the propagation equations.
+
+To specify the local matrices enumerate every allowed normal source window of length $\ell=5$ with just one carrier, including the untouched symbols. Determine the destination on that window. The output has a fresh constraint label at the source centre recording the rule, outcome and full source window, and blank ordinary tracks elsewhere in the window. Pass uncontracted qubits through and reset the contracted qubit to a fixed output symbol. Act as identity outside. The centre and label distinguish the outputs of different rows in the one-carrier sector. Thus the adjoint of a row reaches exactly its listed endpoints, and $D^*D$ is a sum of individual row squares.
+
+Write $T_{\rho,a}$ for these local maps, indexed by window type $\rho$ and centre $a$. Let $N$ count both kinds of carrier. The Hamiltonian is
+\begin{equation}\label{ham}
+ H_x=\Delta N+\sum_{a\in\Z,\rho}(T_{\rho,a}+T_{\rho,a}^*),
+ \qquad
+ H_x\big|_{N=1}=\Delta I+
+ \begin{pmatrix}0&D^*\\D&0\end{pmatrix}.
+\end{equation}
+All entries are affine over the rationals in $x$, and a labelled read entry recovers each $x_i$. Grouping five consecutive sites into one spin makes every term onsite or nearest-neighbour. The read labels and their positions within the block still identify the entries. Use the same position within the origin block for the probe.
+
+For a uniform bound let $M$ be the number of window types and $b_*$ a rational upper bound on the norm of each local Hermitian summand on the closed box, obtained for example from row sums. Such a summand is supported between projections onto the presence of a carrier in its window. Its absolute quadratic form is at most $b_*$ times the expected number there. Summing gives
+\begin{equation}\label{normbound}
+          -C_*N\le H_x-\Delta N\le C_*N,\qquad C_*=\ell M b_* .
+\end{equation}
+Take an integer $\Delta>C_*+1$. All finite volumes have nonnegative energy and vacuum energy zero. In the product representation the sums on finite changes of the vacuum have only finitely many active positions per configuration. On each fixed-$N$ sector the bound gives a bounded selfadjoint extension. Their direct sum defines a positive selfadjoint operator with the specified product ground state.
+
+Since $O\Omega$ is in the one-carrier sector, its spectrum lies in $[\Delta-C_*,\Delta+C_*]$. Each multiplication enlarges the accessible interval by a bounded amount. Thus moments are finite computations. The exponential series with this norm bound gives effective tails at finite real or imaginary times, given the time and the table.
+
+\subsection{The mass at the carrier energy}\label{mass}
+
+Let $\mu_x$ be the spectral probability in $O\Omega$, so the ground-state correlation is
+\[
+       \ip{\Omega}{O e^{-itH_x}O\Omega}
+           =\int e^{-itE}\,d\mu_x(E).
+\]
+Since the root is normal, its mass at $\Delta$ is the squared norm of its projection onto $\ker D=\ker D^*D$, by \eqref{ham}.
+
+\begin{proof}[Proof of Theorem~\ref{affine}]
+In $D^*D$ every data factor is an identity or a multiple of one of the two orthogonal projections from \eqref{bras}. In this basis the vacuum gives independent bits with probabilities
+\[
+                         p_i=\frac{x_i^2}{1+x_i^2}
+\]
+of outcome one. The change is computably invertible, so $p\degq x\degq Z$. The following argument justifies treating the data as classical even for an atom. Every polynomial moment in the root involves only finitely many projections. Expanding in their common basis gives the product-law average of that moment with the bits fixed. For a common bound $B_0>\norm{D}^2$ valid also with bits fixed, apply this to $(1-y/B_0)^n$ on $[0,B_0]$ and use bounded convergence. The limit is the mass at zero for $D^*D$.
+
+With the bits fixed, the selected read row has multiplier $\sqrt{1+x_i^2}$ and the other vanishes. Nonzero row multipliers leave the kernel unchanged. By Lemma~\ref{pathlemma}, on the component of the root the equations are exactly $\psi_{n+1}=q\psi_n$. A terminal test kills the entire solution. On a ray the normalized root mass is $(\sum_{n\ge0}q^{2n})^{-1}=1-q^2$. Each simulated step reads at a fresh site in the prescribed phase. Consequently
+\begin{equation}\label{line}
+        W(x)=\mu_x(\{\Delta\})=\tfrac34(1-R(p)),\qquad
+        Z\oplus W(x)\degq Z'
+\end{equation}
+by Lemma~\ref{lottery}. A fixed looping index supplies a positive lower bound. If a $Z$-program decided $Z'$, another could run it on the input program's self-application and halt exactly when it predicted divergence. Applying the latter program to its own index gives a contradiction. Thus $Z'\nred Z$ for every $Z$.
+\end{proof}
+
+\paragraph{Why a sharp line can be hard to weigh.}
+There are arbitrarily long finite halting paths of positive cylinder probability. On a path with $n$ moves the vector $(1,q,\ldots,q^n)$ has only terminal residual $q^n$. The row square is positive definite and tridiagonal with nonzero adjacent entries, so even its smallest eigenvalue has an eigenvector with nonzero root component. These eigenvalues approach zero along long paths. By \eqref{ham} this gives spectral weight arbitrarily close to $\Delta$. A known isolating interval would allow a continuous cutoff and hence a computable mass.
+
+One may instead sum local row squares on normal symbols and add a unit carrier cost. In the one-carrier sector the result is $I+D^*D$, with the same weight at its lower edge $1$. Bounded convergence gives the imaginary-time signal $e^{-t}(W+o(1))$. Squaring makes the dependence on the parameters polynomial. The block matrix in \eqref{ham} preserves affinity.

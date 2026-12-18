@@ -1,0 +1,77 @@
+\section{A return signal with independent reaction rates}\label{reactionproof}
+
+A head writes on a tape, makes excursions from its home site and can disappear. Conditional on always taking the live move, its itinerary in event number is deterministic. We prescribe the frequencies of just four moves. The main issue is to convert those frequencies into an exponent for the \emph{averaged} probability of being home at time $t$.
+
+\subsection{A frequency on a blank tape}
+
+Fix a universal enumeration with halting set $K$, indexed from zero. Put
+\begin{equation}\label{alpha}
+ \alpha=\frac14+\sum_{e\in K}4^{-e-2},
+ \qquad
+ a_s=\frac14+\sum_{\substack{e<s\\e\text{ halts by step }s}}4^{-e-2}.
+\end{equation}
+Then $a_s\uparrow\alpha$ and $\alpha\degq K$. Indeed, after subtracting the known digits, the tail beyond digit $e$ is at most a third of its weight. A comparison strictly inside the gap decides membership. In the reverse direction the geometric bound controls the truncation.
+
+Use a home symbol at $0$, the right half-line for computation and the left for an empty corridor. At stage $s\ge1$ extend the corridor end marker to $-s$, erasing the old marker. Make $M_s=s^b$ trips to the end and back. Exactly $\lfloor M_sa_s\rfloor$ trips use mode 1 and the others mode 0. Each trip has $s+O(1)$ interior moves in each direction of its mode. Use distinct states for turning, moving the marker and entering or leaving home.
+
+Here $b$ is a fixed integer chosen large enough for preparation to cost $o(sM_s)$. To see that this is possible, simulate $s$ inputs for $s$ steps each, even allowing full scans of $O(s)$ working squares per step. The base-four register needs $s+O(1)$ digits. Computing $s^b$ and multiplying and truncating use school arithmetic with $O(s+b\log(s+1))$ digits and $O(b)$ multiplications, so the polynomial degree bound can be taken independent of fixed $b$. The two trip counters occupy $O(\log(s+1))$ squares next to home. Decrementing one and returning to home after each trip costs $O(\log(s+1))$. A separate track holds the stage number.
+
+For a finite local rule list, mark just the head's current symbol with its control state. A stationary instruction rewrites that site. A moving instruction rewrites the ordered pair of departure and arrival symbols, one rule for each possible arrival symbol. Split any unchanged instruction into two changes of state. A live control specifies which neighbour, if any, to consult. The four interior instructions on blank squares are indexed by mode $i\in\{0,1\}$ and direction $\sigma\in\{-,+\}$. Initially the only nonblank site is the head at home.
+
+\begin{lem}\label{frequencies}
+The limiting frequencies along the live itinerary are
+$f_{0,\pm}=(1-\alpha)/2$ and $f_{1,\pm}=\alpha/2$. All other frequencies vanish. Successive home visits at event indices $n$ and $n'$ satisfy $n'-n=o(n)$.
+\end{lem}
+\begin{proof}
+Stage $s$ costs $2sM_s+o(sM_s)$ events. Weighted averaging of $a_s\to\alpha$, including the rounding error of at most one trip per stage, gives the limits at stage ends. One whole stage costs $O(1/s)$ of the work accumulated up to it. This gives convergence along every prefix, even with the trips grouped by mode. End each stage at home to get the gap bound.
+\end{proof}
+
+\subsection{From event number to laboratory time}
+
+For each live instruction $j$ add a competing removal of the head, leaving the underlying tape unchanged. The source pattern is identical for the two reactions. On the one-head orbit exactly this pair competes, and headless configurations are inert. Elsewhere the same rules act wherever enabled. Give the live and removal reactions independent rates $r_j,d_j$ in the box
+\[
+ \begin{gathered}
+ 3<r_j<4,\qquad
+ 1<d_{0,\pm}<5/4,\qquad 7/4<d_{1,\pm}<2,\\
+ 1<d_j<2\quad\text{for all other removal rates}.
+ \end{gathered}
+\]
+For $h_j=r_j+d_j$ define
+\begin{equation}\label{zero}
+ L_i(z)=\frac12\sum_{\sigma=\pm}\log\frac{h_{i,\sigma}-z}{r_{i,\sigma}},
+ \qquad G(z)=(1-\alpha)L_0(z)+\alpha L_1(z).
+\end{equation}
+Each $L_i$ decreases strictly on $[1,2]$, with its zero in the corresponding removal interval. Thus $G$ has a unique zero $\lambda$ between those zeros and $L_0(\lambda)<0<L_1(\lambda)$.
+
+\begin{prop}[Return and survival]\label{survival}
+For the probability $S(t)$ of survival anywhere and the probability $C(t)$ of a head at home,
+\[
+       \lim_{t\to\infty}-\frac{\log C(t)}t
+       =\lim_{t\to\infty}-\frac{\log S(t)}t=\lambda .
+\]
+\end{prop}
+\begin{proof}
+Subscript the successive events by $n\ge0$, using $r_n,h_n$ for the rates encountered, with repetitions. Let $\widetilde N_t$ be a pure birth process starting at zero with successive rates $g_n=h_n-\lambda\in(2,5)$. If $p_n(t)$ is the probability of life at event index $n$, then
+\begin{equation}\label{tilt}
+ p_n(t)=e^{-\lambda t}B_n\Pr(\widetilde N_t=n),
+ \qquad B_n=\prod_{\ell<n}\frac{r_\ell}{g_\ell}.
+\end{equation}
+Indeed compare densities at the same jump times. Each completed jump contributes $r_\ell/g_\ell$, and all holding intervals, including the unfinished one, have total duration $t$. Their exponential factors give $e^{-\lambda t}$.
+
+Lemma~\ref{frequencies} gives $n^{-1}\log B_n\to-G(\lambda)=0$. For every $\eta>0$ there is $c_\eta$ with $B_n\le c_\eta e^{\eta n}$. Domination by a rate-five Poisson clock gives
+\[
+              e^{\lambda t}S(t)\le c_\eta\exp\{5t(e^\eta-1)\}.
+\]
+Send $\eta$ to zero after taking the upper exponential rate.
+
+For the reverse estimate the mean arrival time at $n$ under the new clock is $m_n=\sum_{\ell<n}g_\ell^{-1}$. Take the last home index $n$ with $m_n\le t-t^{2/3}$. Its successor among home indices is $n+o(n)$. Since the increments of $m_n$ lie between $1/5$ and $1/2$, we have $n=\Theta(t)$ and $t-m_n=o(t)$. The arrival variance is $\sum_{\ell<n}g_\ell^{-2}=O(t)$. With probability $1-o(1)$ arrival is within $t^{2/3}/2$ of $m_n$. Holding there until $t$ then has conditional probability at least
+$\exp[-5(t-m_n+t^{2/3}/2)]$. This single summand in \eqref{tilt} gives $C(t)\ge e^{-\lambda t-o(t)}$. Use $C(t)\le S(t)$ to conclude.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{reactions}]
+The measured exponent gives
+\[
+                  \alpha=\frac{L_0(\lambda)}{L_0(\lambda)-L_1(\lambda)} .
+\]
+The signs above ensure a nonzero denominator. Conversely $Z\oplus K$ computes $G$ and finds arbitrarily narrow rational brackets of opposite strict signs for its zero. This proves the degree equality. At bounded times one can truncate a rate-six Poisson clock with a computable tail, allowing dummy events to account for the difference in rates. Only finitely many tape squares can then be reached.
+\end{proof}

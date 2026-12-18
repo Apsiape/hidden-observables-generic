@@ -1,0 +1,151 @@
+\section{A density jump with every classical entry free}\label{field}
+
+We use reward, the negative of energy. On a cubic lattice in a finite dimension $D_*$, specify one onsite function and one ordered-pair function for each positive coordinate direction. The vector $T(g)=T_0+gT_1$ lists all these entries. The zero-temperature pressure $P(g)$ is the maximum mean reward over translation-invariant probability laws. We show that at a crossing computable from $T_0,T_1$,
+\begin{equation}\label{jumpformula}
+            P'_+(g_*)-P'_-(g_*)=\frac{t'}{Q}\gamma ,
+ \qquad \gamma=1-\sum_{e\in K}4^{-e-1}.
+\end{equation}
+Here $Q$ is a fixed positive integer and $t'$ is a linear functional of the field table that is positive throughout our box. The digit argument of \eqref{alpha} gives $\gamma\degq K$ and $\gamma\ge2/3$.
+
+The construction has two scales. On the logical lattice the allowed densities fill $[0,\gamma]$. On the physical lattice we arrange that any change to a microscopic entry sees only a constant and a multiple of the output bit per valid cell. This prevents an arbitrarily small preference for a tape symbol from choosing a particular computation. Only at $g_*$ do we need to identify all maximizing laws.
+
+\subsection{The logical densities}
+
+\begin{lem}\label{interval}
+There is a finite alphabet with finitely many local tests on $\Z^3$ and an output bit $A$ such that the possible means of $A$ under invariant laws passing all tests are exactly $[0,\gamma]$.
+\end{lem}
+\begin{proof}
+Following \cite[Example~5.4]{Jump}, forbid a binary word of length $n$ if its mean exceeds $\gamma+1/n$. The list is computably enumerable because $\gamma$ has a computable decreasing rational approximation. For any invariant law on the surviving two-sided sequences, taking expectations and sending $n$ to infinity bounds the density by $\gamma$. For every $p\in[0,\gamma]$ the word
+\[
+                s_j=\lfloor(j+1)p\rfloor-\lfloor jp\rfloor
+                \qquad(j\in\Z)
+\]
+satisfies the constraints since every interval sum differs from its length times $p$ by at most one.
+
+Apply the simulation theorem of Durand, Romashchenko and Shen \cite[Thm.~1]{DRS}, detailed in \cite{DRSlong}. A two-dimensional shift of finite type projects by a letter map onto exactly these sequences repeated vertically. Use those finite tests independently in parallel planes of $\Z^3$, with $A$ the projected letter. Repeat a lift of the displayed word in the third direction and take weak limits of translation averages to realize its mean. The upper bound holds in every plane under an invariant law.
+\end{proof}
+
+Aubrun and Sablik \cite{AS} give an independent simulation approach. The interval also fits the description of effective convex sets as rational images of faces of invariant marginal sets by Chazottes et al.\ \cite[Thm.~8]{CGHU}. We use the finite tests so that every local failure can be charged a finite energy.
+
+\subsection{Keeping the auxiliary symbols out of the response}
+
+For a cell of physical sites count each symbol and each ordered pair separately for each direction, assigning a bond to its starting site. Dotting this integer vector with a table gives the cell reward including outgoing bonds.
+
+\begin{lem}[Counts in a cell]\label{counts}
+The logical tests can be implemented by onsite and axial pair tests on a finite alphabet in some dimension $D_*$. A configuration passing all tests has a periodic coordinate system partitioning it into cells of volume $Q$. Every legal logical configuration lifts, and every perfect encoding decodes into legal logical copies. In any sufficiently large failure-free neighbourhood the central cell has count vector
+\begin{equation}\label{cell}
+                         H_0+A H_1
+\end{equation}
+for fixed computable integer vectors $H_0,H_1$. There is a rational onsite reward $E$ with $E\cdot H_0=0$ and $E\cdot H_1=1$.
+\end{lem}
+
+\begin{proof}
+We detail the one-output form of the construction in \cite[\S\S4.1--4.4]{Exponent}. For the outgoing count in \eqref{cell} we group the spacer with the active sites that follow it. This assigns both faces of a block to its own output.
+
+\paragraph{Registers and masks.}
+Use a finite Boolean circuit to test alphabet membership and the local rules and to compute $A$. Use AND, XOR, equality, copies and constants. Bring remote inputs by copying one logical step at a time. Give the two inputs to each AND distinct local names, making checked copies if necessary. Use a separate final copy for the exposed output. Let $r$ count all bit names in a cell, including temporary values.
+
+Use three directions for the circuit and $m=2r+4$ further directions for masks. A period of three in every mask direction has active residues $0,1$ and a spacer $2$. Group each period in the order
+\begin{equation}\label{ownership}
+      \underbrace{2,\ 0,\ 1}_{\text{one cell}}\ ,
+      \underbrace{2,\ 0,\ 1}_{\text{next cell}} .
+\end{equation}
+Data exist only where every mask coordinate is active. The $2^m$ active positions run through all values of the bits
+$u_i,v_i$ for $1\le i\le r$, and $d_1,d_2,w_1,w_2$. In arithmetic modulo two put
+\begin{equation}\label{pad}
+ X_i=u_i+v_i,\qquad S=\sum_i X_i,\qquad
+ R=w_1+w_2+S(d_1+d_2)+d_1d_2 .
+\end{equation}
+At separate isolated positions, coordinate sources supply one bit each, $X_i$ or $R$. The register for logical bit $a_i$ stores only $q_i=X_i+a_i$. On internal active mask edges require $q_i$ to flip along $u_i,v_i$ and to copy along every other axis. Connectivity forces $q_i+X_i$ to be constant on the cube. Thus $X_i,q_i$ are two shares of $a_i$, carried on separate wires.
+
+\paragraph{Parity tests.}
+An XOR or equality amounts to checking a sum of single shares against a constant. To test $c=ab$, expand the product of the two share sums into four products, then add the two shares of $c$. Each product uses its own vertex storing just its two inputs. For the resulting list $f_1,\ldots,f_l$ start an accumulator at $R$. At step $j$ store just $(L,f_j)$ and emit $L+f_j$, where $L$ is the incoming accumulator. Compare the last result to $R$ with the required parity. Each intermediate $L$ has form $R+G(X,a)$ for a Boolean function $G$ of the masks and logical data, possibly from neighbouring cells. Only the output vertex stores both shares of the same logical bit directly. It has no further output wire.
+
+\paragraph{Single sites and faces.}
+Average over the active positions, a counting device for a fixed configuration. Even conditional on one mask coordinate being fixed, all $X_i$ are independent fair bits and $R$ is fair given $X$. Each pair $u_i,v_i$ retains a free member, as does $w_1,w_2$. Hence the histogram of a single share, a product input pair with distinct names, or an accumulator pair is independent of the logical data. The same holds for their outgoing bits and the final prescribed comparison. The exposed pair depends only on $A$. This also proves the assertion on each active face abutting a spacer.
+
+\paragraph{Bonds in the mask directions.}
+On an active edge compare the two endpoints as one coordinate changes from $0$ to $1$. Each share undergoes a predetermined flip or stays fixed, so the joint law of $(f_j,f'_j)$ is independent of the data, including for a product. For an accumulator we also need the two pads. The change in $R$ is
+\[
+ \begin{array}{c|cccc}
+ \text{axis}& u_i\text{ or }v_i & d_1 & d_2 & w_1\text{ or }w_2\\ \hline
+ R'+R & d_1+d_2 & S+d_2 & S+d_1 & 1 .
+ \end{array}
+\]
+Along the $u,v,d$ axes the change is fair given $X$, and the free $w$ bits make $R$ fair independently of the change. Thus the two accumulator values are jointly uniform conditional on $X$ even after adding $G,G'$. On a $w$ axis, $X,G$ stay fixed and the pad flips. This gives the required joint histograms for the full accumulator states and their outgoing wires. The exposed bond depends only on $A$.
+
+A $2\to0$ bond in \eqref{ownership} reads the entering face of this cell. A $1\to2$ bond reads its departing face and reaches only a spacer in the next cell. Both have their base in the present cell. Thus neither reads a different logical copy's output. If some other coordinate is inactive the sites carry only chart information.
+
+\paragraph{Physical routing.}
+In the three remaining directions use cubes of side $L_0$. Each site carries three residues modulo $L_0$, incremented on their own axes and copied on the others. These identify its circuit position. It also carries the active or spacer flag of each mask coordinate, copied along the three circuit axes. Only the isolated source positions carry full mask residues modulo three. At sources check increments and copies along mask edges and agreement with the flags. The spacer planes fix the phase at every source. In particular an active payload site has no tag identifying its corner of the binary cube.
+
+Run one-bit wires between ports, with copy trees for branches and a straight segment at every port. Use onsite restrictions for the possible vertex states and pair tests for consistency with the incident wire bits. Only incident pieces may touch. A vertex and a neighbouring wire then have joint state determined by the vertex. Touching wire bits are copies, a source touches only its own outgoing wire and blank neighbours, and a bond with blank space sees at most a single payload. Place the exposure and its contacts inside the cell. Across faces use only wires carrying single shares with matched ports. This proves data independence for every other oriented pair after counting over the mask cube.
+
+For existence of such separated wiring, reduce the degrees by copy trees, locate vertices in disjoint small boxes with distinct axial exits, and match transverse port coordinates on opposite faces with perpendicular stubs. Connect the terminals in the intervening open three-dimensional region one pair at a time. A polygonal path can be perturbed to avoid finitely many preceding arcs and stubs, since these have codimension two. Choose simple paths in disjoint thin tubes away from their common vertices, approximate on a fine cubic grid and dilate and subdivide until nonincident parts are separated by more than a lattice edge. Straight exits prevent unintended contacts at a branch. These are finite decidable layout conditions, so an exhaustive search also finds a suitable $L_0$.
+
+\paragraph{Decoding and counting.}
+We have $D_*=3+m$ and $Q=L_0^3 3^m$. Given legal data, fill the shares and evaluate the circuits. Different mask blocks can carry independent logical copies. In the reverse direction the register rules decode a single bit per name and the checked circuits enforce precisely the tests. This reasoning follows finitely many wires and works locally wherever a large enough neighbourhood passes its tests.
+
+Only the exposure and its contacts can have counts depending on $A$. A function of one bit is affine, giving \eqref{cell}. Count the two possible histograms by the finite sums above. Equivalently, search for locally valid neighbourhoods with each exposed bit, which exist by Lemma~\ref{interval}. The onsite reward $E$ gives $2^{-m}$ on active exposures whose shares differ and zero elsewhere. There are $2^m$ such active positions when $A=1$, proving the normalization.
+\end{proof}
+
+\subsection{A finite penalty at the moving crossing}\label{penalty}
+
+Let $V$ be the nonnegative table counting failed onsite and pair tests, with a bond failure charged at its base. We give a radius sufficient for the local conclusion of Lemma~\ref{counts}. In logical cell units let $a\ge1$ bound the reach of the tests and of all dependencies traced along wires back to primary registers, including transmitted inputs. Take maximum-coordinate distance and put
+\begin{equation}\label{radius}
+             R_0=100(a+2)(L_0+3),\qquad K_0=(20R_0+1)^{D_*}.
+\end{equation}
+A box containing the cells within the stated reach and two further layers on each side suffices. Inside it one follows the three residue tags, finds the sources, aligns their spacer planes by the copied flags, traverses the active cubes and follows the finite circuits. All paths lie within the displayed radius. No extension of the patch to an infinite valid configuration is needed.
+
+On a large periodic array of $n$ sites with $U$ failures, select the chart corners with no failures within $2R_0$ and count the cells based there. Two overlapping selected cells would have consistent tags and phases on their overlap and hence the same corner. A site farther than $4R_0$ from any failure is covered by the cell found from its local chart. Consequently at most $K_0U$ sites are uncovered. Each selected cell satisfies \eqref{cell}, including all bonds based in it.
+
+Use the open box
+\begin{equation}\label{boxC}
+\begin{gathered}
+ T_0=-J V+\delta_0,\qquad T_1=E+\delta_1,\qquad
+        J=10(D_*+1)K_0+10,\\
+ \norm{\delta_i}_\infty<\epsilon=\frac{1}{100Q(D_*+1)}
+ \quad(i=0,1).
+\end{gathered}
+\end{equation}
+In particular every penalty entry can vary. Write $T(g)=-JV+F(g)$ and define
+\[
+        F(g)=\delta_0+g(E+\delta_1),\qquad
+        c(g)=F(g)\cdot H_0,\qquad t(g)=F(g)\cdot H_1 .
+\]
+Each of $H_0,H_0+H_1$ counts $Q(D_*+1)$ terms, so $\norm{H_1}_1\le2Q(D_*+1)$. The normalization of $E$ gives, on $[-1,1]$,
+\begin{equation}\label{affinebounds}
+    |c(g)|\le1/50,\qquad |t(g)-g|\le1/25,\qquad |t'-1|\le1/50 .
+\end{equation}
+The affine function $t$ has a unique zero $g_*=-t(0)/t'$ in $(-1,1)$, continuous and computable from the table.
+
+\begin{prop}[The maximizing laws]\label{maximizers}
+At $g_*$ the maximum mean reward is $c(g_*)/Q$. An invariant law attains it exactly when it is supported on perfect encodings. The mean field slopes of these laws fill
+\begin{equation}\label{slopes}
+                    [c'/Q,(c'+t'\gamma)/Q].
+\end{equation}
+\end{prop}
+\begin{proof}
+At this field every selected cell contributes $c(g_*)$ in ordinary reward $F$, regardless of the output bit. The absolute ordinary reward based at any uncovered site is at most $2(D_*+1)$, and subtracting $c(g_*)/Q$ costs at most one more per site. Charging every failed test gives
+\begin{equation}\label{penbound}
+ \text{total reward}\ \le\
+ \frac{n c(g_*)}{Q}-\big[J-(2(D_*+1)+1)K_0\big]U .
+\end{equation}
+The bracket is at least ten. This also holds for small periods by applying the inequality to a large repetition and dividing by its multiplicity.
+
+Periodize a sample cube from an invariant law, divide \eqref{penbound} by volume and take expectations. Only a vanishing boundary fraction of bonds changes. Positive failure density costs strictly positive reward. Zero failure density implies, by invariance and countability of sites, that all tests pass almost surely. Conversely the cell sum for any perfect encoding gives exactly $c(g_*)/Q$ in the limit, since cells cut by the boundary have vanishing volume fraction.
+
+Conditioning on a chart corner gives an invariant logical law along the three rescaled axes. The intensity of corners is $1/Q$ since their cells partition the lattice. By \eqref{cell}, a mean bit $p$ gives slope $(c'+t'p)/Q$. Lemma~\ref{interval} bounds $p$, and translation averaging the corresponding lifts realizes every value. This proves \eqref{slopes}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{classical}]
+The invariant laws form a compact set and their mean rewards are continuous affine functions of $g$. The maximum $P(g)$ is convex. At a fixed field the maximizing lines support $P$, so their greatest slope bounds the right derivative from below. Conversely, take maximizers at $g+h$ as $h\downarrow0$. Their slopes bound the secants from above, and a convergent subsequence limits to a maximizer at $g$. Thus the right derivative is the greatest active slope. The left derivative is the least by the same argument. Applying Proposition~\ref{maximizers} proves \eqref{jumpformula}.
+
+For completeness let $P_L(g)$ be the maximal free-boundary reward per site on a cube of side $L$, and take a computable bound $B$ for the absolute value of any bond entry throughout the scan. Restriction of an invariant maximizing law to the cube, and periodic repetition with a uniform random translate of a maximizing cube, give the two inequalities in
+\[
+                        |P_L(g)-P(g)|\le D_*B/L.
+\]
+Indeed there are $L^{D_*-1}$ missing bonds per direction. A finite maximum is computable to any precision from the table and field, regardless of ties. This proves effective access to $P$ as well as agreement with the thermodynamic limit.
+
+Finally $Q$ and $t'=T_1\cdot H_1$ are available, with $t'>0$. Hence the jump and $\gamma$ compute each other given the table. Taking $\delta_1=0$ throughout leaves the full open box for $\delta_0$.
+\end{proof}

@@ -1,0 +1,119 @@
+\section{Where the obstruction lies}\label{intro}
+
+Suppose a spectrometer detects a line at a known energy. We give the observer much more than a finite trace. They can ask for the microscopic interactions to any precision and calculate the correlation at any finite time. Can they determine the fraction of the spectral weight in the line, to within any prescribed error?
+
+A weak line close to the chosen energy can take a long time to resolve. This alone says little about computability. The observer may wait as long as necessary, provided there is a procedure that eventually gives a reliable answer at each precision. One might also hope that slightly changing the couplings removes any exceptional coincidences. In the chain of Theorem~\ref{affine} the energy, probe and product ground state stay fixed. Every choice of the couplings in an open box defeats every such procedure.
+
+\paragraph{What the observer knows.}
+Write $Z$ for the finite table of local coefficients, supplied to arbitrary accuracy. A real $f$ is \emph{visible} at $Z$ if a program with access to $Z$ returns, on input $n$, a rational within $2^{-n}$ of $f$. Write $f\red Z$ in this case and call $f$ \emph{hidden} otherwise. We allow a different program at every table. Section~\ref{info} explains why randomization and effective finite experiments with a controlled risk of error give the same obstruction.
+
+Write $K=\mathbf{0}'$ for the ordinary halting set, $Z'$ for the halting problem for programs with access to $Z$, and $\oplus$ for access to both arguments. The symbol $\degq$ means that each side computes the other. Two possible degree equalities locate all the exceptions.
+\begin{equation}\label{degrees}
+  Z\oplus f\degq Z\oplus K
+  \qquad\text{or}\qquad
+  Z\oplus f\degq Z'.
+\end{equation}
+In the former case visibility is equivalent to membership in the cone
+$\cone=\{Z:K\red Z\}$. In the latter case visibility is impossible by the Turing jump theorem. At a computable table both equalities give the ordinary halting degree for $f$ itself. At a general table the join matters.
+
+\begin{table}[ht]
+\centering\small
+\caption{Location of hiddenness for one specified number per family. Each $U$ is an open box in the indicated coordinates. A rate or a hopping varies once per local rule or entry and repeats by translation.}\label{location}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.398\linewidth}>{\raggedright\arraybackslash}p{.338\linewidth}l@{}}
+\toprule
+& Free coordinates in $U$ & Observable $f$ & Hidden on\\
+\midrule
+A & All rates on a fixed list of reactions & Decay rate of a pulse at the origin & $U\setminus\cone$\\[3pt]
+B & Amplitudes of $k$ fixed quantum interactions & One-site spectral weight at a fixed energy & $U$\\[3pt]
+\bp & Every allowed hopping and a uniform carrier energy & One-site spectral weight at that energy & $U\setminus\cone$\\[3pt]
+C & All onsite and oriented bond entries, including field slopes & Density jump at a specified field crossing & $U\setminus\cone$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The cone is dense, null and meagre, and has full Hausdorff dimension in every open subbox. Thus in three rows visibility occurs arbitrarily close to every hidden example. All four rows hide at every computable table, including every rational one.
+
+\subsection{Four local families}
+
+Start a finite-state reaction chain with one active site on an otherwise blank line.
+
+\begin{mainthm}[Independent reaction rates]\label{reactions}
+There is a translation-invariant list of onsite and nearest-neighbour reactions on $\Z$ with an open box of independent positive rates such that the probability $C(t)$ of activity at the origin has exponent
+$\lambda=-\lim_{t\to\infty}t^{-1}\log C(t)\in(1,2)$.
+Throughout the box, $Z\oplus\lambda\degq Z\oplus K$.
+\end{mainthm}
+
+For the spin chains we ask how much spectral weight a one-site probe puts at one energy when applied to a product ground state.
+
+\begin{mainthm}[An affine spin chain]\label{affine}
+For each finite $k\ge1$ there is a translation-invariant nearest-neighbour spin chain with local table $H_*+\sum_{i=1}^k x_i V_i$ for fixed rational matrices and $x\in(1/3,2/3)^k$. A fixed computable product ground state and a fixed one-site observable give a positive weight $W$ at a fixed energy $\Delta>0$ with
+$Z\oplus W\degq Z'$ at every $x$. All finite moments and finite-time correlations of this observable are computable from the table.
+\end{mainthm}
+
+Here a single $x_i$ controls several matrix entries. We can give each hopping its own amplitude if we ask for the ordinary halting set.
+
+\begin{primethm}[Independent hoppings]\label{hopping}
+There is a translation-invariant finite-range spin chain with fixed sparse hopping support, independent real hopping entries up to Hermitian symmetry, and an independent uniform carrier energy $\Delta$. On an open box the weight $W_*$ at $\Delta$ for a fixed one-site probe and a fixed computable product ground state satisfies $Z\oplus W_*\degq Z\oplus K$.
+\end{primethm}
+
+For a classical spin system let $P(g)$ be minus the ground-state energy per site in field $g$. The slope is the density conjugate to $g$.
+
+\begin{mainthm}[A full classical interaction table]\label{classical}
+In some finite dimension there is an open box of all onsite and oriented axial nearest-neighbour tables $T_0+gT_1$ on a finite alphabet, with both coefficients free. The table computes the pressure function on $[-1,1]$ and a crossing $g_*\in(-1,1)$. At that crossing,
+\[
+ J_{\rm dens}=P'_+(g_*)-P'_-(g_*)>0,\qquad
+ Z\oplus J_{\rm dens}\degq Z\oplus K .
+\]
+The conclusion also holds on the full box of intercepts with a fixed rational field table.
+\end{mainthm}
+
+In A, B and \bp{} the probe occupies one site. In C the number belongs to a field scan. An independent field drawn from a continuous law almost surely misses this crossing.
+
+\subsection{How a single line can carry the answer}
+
+A fixed noncomputable constant can be written into arbitrarily late digits of the table. That explains why the reduction to $K$ leaves dense exceptions. In B the couplings themselves select a basis for reading qubits in the vacuum. In that basis the squared amplitudes give coin biases that determine the couplings. The halting probability of one machine fed these coins, together with the couplings, computes their Turing jump. Figure~\ref{histories} shows which histories contribute to the line.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.18cm,y=.91cm,font=\small]
+\node[anchor=east] at (-.52,1.42) {Runs forever};
+\node[anchor=east] at (-.52,0) {Halts};
+\foreach \i in {0,1,2,3,4}{
+  \ifnum\i<4
+    \draw[sea,thick] (\i,1.42)--(\i+1,1.42);
+    \draw[rust,thick] (\i,0)--(\i+1,0);
+  \fi
+  \fill[sea] (\i,1.42) circle (3pt);
+  \fill[rust] (\i,0) circle (3pt);
+  \node[below=3pt] at (\i,0) {$0$};
+}
+\foreach \i/\val in {0/1,1/q,2/q^2,3/q^3,4/q^4}
+  \node[above=3pt] at (\i,1.42) {$\val$};
+\draw[sea,thick,densely dashed] (4.06,1.42)--(4.95,1.42);
+\draw[rust,very thick] (4.12,-.21)--(4.12,.21);
+\node[rust,anchor=west] at (4.23,0) {test};
+\node[anchor=west] at (5.7,1.42) {Root mass $1-q^2$};
+\node[anchor=west] at (5.7,0) {Root mass $0$};
+\end{tikzpicture}
+\caption{The probe creates the leftmost state. Each bond imposes $\psi_{n+1}=q\psi_n$ with $q=1/2$ at the chosen energy. The upper labels give an unnormalized eigenvector. A terminal test forces the final amplitude to vanish, which forces every earlier amplitude to vanish too.}\label{histories}
+\end{figure}
+
+In A a machine spends a prescribed limiting fraction of its steps in one of two modes. The random holding times convert that fraction into the rate of a return signal. With independent hoppings, the mean mass for each surviving input is computable from the table and bounded away from zero. In the classical model a whole interval of densities maximizes the reward at one field. A spatial encoding keeps all the auxiliary tape symbols from independently influencing the choice of density.
+
+\paragraph{Reading guide.}
+Section~\ref{info} gives the measure and category statements and explains the role of an energy zero. Section~\ref{reactionproof} is independent of the spin constructions. For the quantum results, the path in Figure~\ref{histories} and Lemma~\ref{lottery} suffice to read the spectral calculation in Section~\ref{spin} and the variants in Section~\ref{variants}. Section~\ref{field} proves Theorem~\ref{classical}. Readers interested in the thermodynamics can take the cell count in Lemma~\ref{counts} as given and go directly to Section~\ref{penalty}.
+
+\subsection{Relation to previous results}\label{prior}
+
+\paragraph{Which tables vary?}
+Israel studies a Hausdorff-dimensional phase rule for generic finite-dimensional subspaces \cite{Israel} and phase diagrams in long-range spaces \cite{Israel86}. Douglas and Mghirbi \cite[Thm.~5.1 and Cor.~5.2]{Typical} use separating perturbations in a larger interaction space, including generic tails. A preassigned slice with zero tail need not inherit those generic conclusions. We use Lebesgue measure on each specified finite-dimensional box, where shyness agrees with nullity \cite[Fact~6]{HSY}. In C the maximizing set is highly degenerate. The low-temperature Pirogov--Sinai theory presented in \cite[Ch.~7]{FV} uses hypotheses including periodic reference phases and bounds on contour costs.
+
+\paragraph{Finite records and dynamics.}
+Douglas and Mghirbi give the finite-access criterion \cite[\S2]{Jump}, \cite[Def.~1.1]{Observers}, a reversible walker with a spatially varying sequence of rates \cite[\S8]{Jump}, and correlation rates in fixed interactions \cite[Thm.~B]{Rates}. Their disorder examples distinguish a stationary law from one sample \cite[Thm.~I]{Observers} and identify the logarithmic power of bulk relaxation for disordered heat-bath dynamics under specified bond hypotheses \cite[Thm.~F]{Spectrum}. Here A repeats one finite list of independently adjustable rates. For constrained spin dynamics see Cancrini et al.\ \cite{CMRT}, and for changes of path measure see Chetrite and Touchette \cite{CT}. Kopra \cite{Kopra} studies the difficulty of distinguishing Lyapunov exponents across reversible cellular automata. A uniform test across rules and the value of an exponent for an individual rule are distinct questions.
+
+\paragraph{Spectral information.}
+Colbrook \cite{Colbrook} treats algorithms for spectral measures and types on classes of operators. Grabowski \cite{Grabowski} relates computation paths to kernel dimensions. Douglas and Mghirbi \cite[\S\S2--4]{Spectrum} study individual weights, including a fixed chain and quantum realizations. They also obtain a hidden marker speed with varying source biases and hidden circuit outputs with varying gate error probabilities \cite[Thm.~D]{Observers}. Their halting probability and tail argument \cite[\S\S4 and 8]{Observers} underlie Lemma~\ref{lottery}. We realize the probability of never stopping as a spectral mass, with a constant factor, using a time-independent Hamiltonian affine in the couplings. The sampling law comes from the same product state throughout.
+
+\paragraph{Classical response.}
+The interval of densities, finite-volume estimate and extremal-slope argument come from Douglas and Mghirbi \cite[\S5, especially Example~5.4]{Jump}. We combine them with the spatial encoding and defect estimate of \cite[\S4, Lemmas~4.1 and 4.2]{Exponent}. Our related work on formation rates treats the robustness of threshold tests across indexed inputs. At fixed positive temperature Sandhu \cite{Sandhu} obtains a uniformly computable right pressure slope at zero field and a left slope whose sign decides halting across a family of tables. Here we locate the tables that hide the size of one jump when every local entry varies independently.

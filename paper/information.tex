@@ -1,0 +1,54 @@
+\section{Finite observations and exceptional tables}\label{info}
+
+\subsection{Names and finite records}
+
+In each bounded rational box, rescale to the unit cube and interleave the binary digits, taking terminating expansions at dyadics. This gives the least Turing degree of a fast Cauchy name of a fixed table. Indeed the digits give rational approximations. Conversely strict comparisons with grid endpoints recover any prefix of a nondyadic coordinate from approximations. The identities and expansions of the finitely many dyadic coordinates can be included in the program for that table. We never require an algorithm to recognize all dyadics. We use the same convention for a real answer. In particular, a computable invertible change of real coordinates with computable inverse preserves the degrees in \eqref{degrees} pointwise.
+
+An observer may use randomness, choose the next experiment from a finite record and run for an unbounded time. Assume that disjoint terminating histories with rational outputs can be enumerated, with their probabilities approximable from below relative to $Z$. This is the relevant effective access condition of \cite[Def.~1.1]{Observers}. An additional preparation with its own uncomputable law would be additional information.
+
+\begin{lem}[From confidence to a value]\label{confidence}
+Suppose that for every positive rational $u$ such a procedure returns an answer within $u$ of $f$ with probability at least $7/8$. Then $f\red Z$.
+\end{lem}
+\begin{proof}
+Search in parallel for an open rational interval of length $4u$ with certified output mass greater than $1/2$. Some such interval contains all the good outputs, so the search ends. Any interval found must contain a good output. Its midpoint is within $3u$ of $f$. Choose $3u<2^{-n}$ for the requested precision. This is the majority argument for probabilistic computation \cite{dL}.
+\end{proof}
+
+\subsection{How large is the exception?}
+
+\begin{prop}[The upper cone]\label{coneresult}
+In each nonempty open subbox of a finite-dimensional box, $\cone$ is dense, Lebesgue null and meagre. Both $\cone$ and its complement have full Hausdorff dimension there.
+\end{prop}
+\begin{proof}
+Work in a rational subbox normalized to $(0,1)^d$. Away from the dyadic coordinate hyperplanes, binary expansions identify volume with the law of fair bits and give a homeomorphism onto a conull comeagre subspace of bit sequences. Their union is null and meagre. For a fixed oracle program the set of sequences on which it computes $K$ is Borel, by the countably many conditions on finite runs.
+
+Here is the null-cone argument of Sacks \cite{Sacks}. If success has positive measure, approximation by finite unions of cylinders gives a cylinder where its conditional probability exceeds $1/2$. Fix that finite prefix in a program. For each input, enumerate halting runs on extensions, counting unions of cylinders without overlap. The answer borne by more than half the conditional mass must be the correct bit and will eventually be found. This would decide $K$.
+
+A nonmeagre success set, having the Baire property, would be dense in some cylinder. There every finite answer must be correct since a wrong one persists on an open subset. A search for any answer would again decide $K$. Take the countable union over programs. Conversely, after any given prefix we can insert the bits of $K$ with separators that prevent ambiguous expansions. This gives density.
+
+For the dimension assertion fix a dyadic cube inside the subbox. After its fixed prefix prescribe the bits of $K$ at square positions in coordinate one, leaving all other digits independent and fair. The resulting probability gives full mass to $\cone$. Every dyadic cube of side $2^{-n}$ has mass at most
+\[
+                    2^{-dn+O(\sqrt n+1)} .
+\]
+A ball of comparable radius meets only a bounded number of these cubes. Thus for every $s<d$ a ball of radius $r$ has mass at most $C_s r^s$ for small $r$. Summing over any cover of a full-mass set gives a positive lower bound on the sum of the $s$-powers of the radii. The complement has dimension $d$ by full Lebesgue measure.
+\end{proof}
+
+The measure and category arguments work relative to any fixed oracle $y$ with any target not computable in $y$. We will use this also for an answer given as a real, which must then be nondyadic.
+
+\subsection{What a choice of energy zero can reveal}\label{offsetsec}
+
+Consider adding a uniform onsite constant to a Hamiltonian. It cancels from energy differences and normalized Gibbs laws. With the same preparation it cancels from the dynamics of observables as well. Yet a table presented with that constant has one more real coordinate available to an observer.
+
+\begin{prop}[Free offset]\label{offset}
+Suppose that the raw table and $(y,c)$ compute one another in a product chart, with $c$ free in an interval. Fix countably many real observables $F_j(y)$. On every fibre a dense set of offsets makes all of them visible. For each $y$, if one of them is hidden in $y$, it stays hidden in $(y,c)$ outside a null meagre set of $c$.
+\end{prop}
+\begin{proof}
+In any offset interval choose a binary prefix. After the prefix interleave fast rational names of all the answers using a self-delimiting code and infinitely many separators of both kinds. The resulting $c$ computes the entire list. For the second assertion apply the relative cone argument to the hidden answer. A countable union also suffices to preserve all the individually hidden answers at once.
+\end{proof}
+
+For Borel observables the relation of computability is Borel, by quantifying over programs, accuracies and finite runs with strict error bounds. Fubini therefore preserves almost-everywhere hiddenness on adjoining the offset. The conclusion also holds in nonsingular linear coordinates. For example, separate one diagonal onsite entry and subtract it from every onsite diagonal value. In a field scan one can do this to the intercept alone. The argument extends to facts computably interconvertible using the table, such as rates with a freely chosen clock unit.
+
+For the weight in Theorem~\ref{affine}, with $x$ denoting a name of the coupling vector, the enlarged visible set is exactly
+\begin{equation}\label{enlarged}
+                  \{(x,c):x'\red x\oplus c\}.
+\end{equation}
+It is dense and null. In the original box the energy reference is fixed. More generally, in a full raw table with a free offset even the set hiding \emph{some} member of a fixed countable list of shift-invariant facts has empty interior. This uses the same list throughout the fibre. It gives no uniform decoding procedure on the whole visible set.

@@ -1,0 +1,76 @@
+\pdfoutput=1
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{booktabs,array,enumitem,microtype,xcolor}
+\usepackage{tikz}
+\usepackage[font=small,labelfont=bf,margin=1.5em]{caption}
+\captionsetup{labelsep=period}
+\setlength{\textfloatsep}{18pt plus 4pt minus 2pt}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdftitle={Hidden physical observables can be generic},pdfauthor={Seth Douglas and Nidhal Mghirbi}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{primethm}{Theorem}
+\renewcommand{\theprimethm}{\bp}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cone}{\mathcal C}
+\newcommand{\degq}{\equiv_{\mathrm T}}
+\newcommand{\red}{\leq_{\mathrm T}}
+\newcommand{\nred}{\nleq_{\mathrm T}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\bp}{B\ensuremath{'}}
+\definecolor{sea}{HTML}{086861}
+\definecolor{rust}{HTML}{AD411C}
+\setlist{leftmargin=*,topsep=4pt,itemsep=3pt,parsep=0pt}
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\setlength{\emergencystretch}{1.5em}
+\title{\vspace{-2.5em}Hidden physical observables can be generic\\[.3em]\small Local reactions, affine spin chains, independent hoppings and classical field scans}
+\author{\begin{tabular}{@{}c@{\qquad}c@{}}Seth Douglas & Nidhal Mghirbi\\[-1pt]\small\href{https://orcid.org/0009-0007-4708-3252}{0009-0007-4708-3252} & \small\href{https://orcid.org/0009-0005-6534-1118}{0009-0005-6534-1118}\end{tabular}\\[3pt]\normalsize\href{https://finite.works}{finite.works}}
+\date{\normalsize December 2026\vspace{-.9em}}
+\begin{document}
+\maketitle
+\begin{abstract}
+If no finite observer can establish a physical quantity, must the couplings be finely tuned? One might expect such failures only on a set of volume zero. We construct fixed local families in which a single observable is hidden at almost every point of an open box of couplings, and in one family at every point. We give the observer the entire interaction table to arbitrary precision. In a quantum spin chain, the weight of a fixed spectral line of a one-site probe, together with the table, computes the halting problem relative to that very table. The weight is therefore hidden everywhere in the box, although every finite-time correlation of the probe can be computed from the couplings. In three other families we study a decay rate, a line weight and a zero-temperature density jump. Each is hidden exactly at the tables that cannot compute the ordinary halting problem. These examples use engineered local rules. They give no general conclusion for other stencils, arbitrary quantum perturbations or positive-temperature latent heats. In the classical example every onsite and bond entry can vary independently. We can compute the crossing field from every table, but the size of the jump from almost none.
+\end{abstract}
+\begin{center}\small
+\newcommand{\archiveinfo}{Archive and programs: \href{https://doi.org/10.5281/zenodo.25134797}{doi:10.5281/zenodo.25134797}. Theorems~A--C were first deposited there on 12~December~2026.}
+The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 Astra assisted with this work. The authors take responsibility for every claim (see \hyperref[method]{How this work was done}).
+\par\archiveinfo
+\end{center}
+\noindent{\small\textit{Keywords}\quad Computability, spectral measures, decay rates, spin chains, phase transitions\par
+\noindent\textit{2020 MSC}\quad 03D28, 03D80, 60K35, 81Q10, 82B26\par}
+{\small
+\let\contentskip\addvspace
+\renewcommand{\addvspace}[1]{\contentskip{.53em plus 1pt}}
+\tableofcontents}
+\clearpage
+\input{introduction}
+\clearpage
+\input{information}
+\input{reactions}
+\input{spin}
+\input{variants}
+\input{classical}
+\clearpage
+\input{discussion}
+\clearpage
+\appendix
+\input{computations}
+\clearpage
+\input{references}
+\end{document}

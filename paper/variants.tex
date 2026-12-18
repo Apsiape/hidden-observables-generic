@@ -1,0 +1,72 @@
+\section{Frozen Ising spins and independent hoppings}\label{variants}
+
+There are two ways to change the spin experiment. We can put all the variable coefficients in the preparation of a frozen medium, or vary each hopping amplitude separately while keeping the preparation fixed.
+
+\subsection{A fixed probe on a frozen Ising chain}
+
+Sample a binary background from the infinite Ising chain at inverse temperature one with energy
+\[
+                  -\sum_i(h\sigma_i+J\sigma_i\sigma_{i+1}),
+                  \qquad \sigma_i=\pm1 ,
+\]
+and freeze it. Add blank work, history and carrier tracks. Use \eqref{ham} with $q=1/2$ and a fixed rational probe Hamiltonian. In place of the bras in \eqref{bras} use tests of the current spin leaving it unchanged. These terms commute with the background energy. The initial state is stationary, Gibbs on the background and vacuum on the attached tracks.
+
+\begin{prop}[Ensemble line]\label{ising}
+For every finite pair $(h,J)$ the one-site creation and removal probe has an ensemble mass $W_{\rm Is}$ at one fixed $\Delta>0$ satisfying
+\[
+             (h,J)\oplus W_{\rm Is}\degq (h,J)' .
+\]
+Even with the couplings and a whole sample of the background, the ensemble mass is almost surely hidden.
+\end{prop}
+\begin{proof}
+The transfer matrix description of the chain \cite[\S3.10.4]{FV} uses
+\[
+ M_{ab}=\exp(Jab+h(a+b)/2),\qquad
+ P_{ab}=\frac{M_{ab}v_b}{\rho v_a},\qquad a,b\in\{-1,+1\},
+\]
+where $Mv=\rho v$ with $v>0$. The rows of $P$ sum to one, and the stationary weights are proportional to $v_a^2$. Products of transitions telescope to the Gibbs interval weights with the two endpoint factors. Positivity and dominance of the larger eigenvalue of the symmetric matrix give the infinite-chain limit. The quadratic formula computes the two row probabilities from the couplings. Conversely
+\[
+ h=\frac12\log\frac{P_{++}}{P_{--}},\qquad
+ J=\frac14\log\frac{P_{++}P_{--}}{P_{+-}P_{-+}} .
+\]
+Thus $p=(P_{-,+},P_{+,+})$ has exactly the degree of $(h,J)$.
+
+To request source $a$, wait for an occurrence of $a$ among fresh sites and take the very next spin as the draw. A waiting state and a capture state suffice. All transitions are positive, so each wait is almost surely finite. Conditional on the past through that occurrence the draw has law $P_{a,\cdot}$. Repeating with fresh sites gives precisely the adaptive source law in Lemma~\ref{lottery}, allowing the machine to ignore unused sites.
+
+The background phases cancel from the stationary two-point function since both the probe and the dynamics preserve the spins. Conditional on the background the path calculation gives mass zero or $3/4$. Averaging gives $W_{\rm Is}=\tfrac34(1-R(p))$, with the claimed degree.
+
+If extra access to the sample computed this answer on a set of positive probability, one functional would succeed on a set of positive probability. Some finite cylinder would then have conditional success probability greater than $1/2$. Hardwire it. Cylinder probabilities under the conditional Markov law are computable from $(h,J)$. For each digit of the nondyadic answer, enumerate the disjoint finite runs up to a conditional majority as in Proposition~\ref{coneresult}. This would compute the ensemble answer from $(h,J)$ alone.
+\end{proof}
+
+The measured line belongs to the attached probe in the stated stationary ensemble. The mass in a single frozen specimen is either zero or $3/4$. The preparation need not be Gibbs for the combined Hamiltonian.
+
+\subsection{Independent entries on a fixed hopping support}
+
+We now prove Theorem~\ref{hopping}. Use the path rules of Section~\ref{path} with one data bit per site, tested in the computational basis. The data state is the product of $\ket{+}=(\ket0+\ket1)/\sqrt2$, a computable state with rational one-site density matrix. The blank carrier sector is again a ground sector. The machine reads $1^e0$ at successive boundary sites, storing one unary mark per one, rewinds and runs program $e$ on blank input. Choose the enumeration so that this is the halting set $K$. After the prefix it still makes each prescribed read and ignores the outcome. The all-ones stream has measure zero.
+
+Keep the data word unchanged in every window. At a read, include only the row selected by that bit. For each full window pattern, including the data, give the two normal-to-constraint entries independent values $-a$ and $b$ with
+\begin{equation}\label{hops}
+                    1/4<a<1/3,\qquad 1<b<2 .
+\end{equation}
+Each terminal row has its own entry in $(1,2)$. Only the Hermitian reverse is determined. With the common bound $C_*$ of \eqref{normbound} for this support, let the carrier cost range independently in $(C_*+2,C_*+3)$. The support and the uniform form of this diagonal cost are fixed.
+
+\begin{proof}[Proof of Theorem~\ref{hopping}]
+The conserved data reduce the root calculation to an average over fair bit strings, by the same polynomial argument as in Section~\ref{mass}. On a nonhalting string $\omega$ the successive ratios of amplitudes are $a_i/b_i$. Thus the root mass equals
+\begin{equation}\label{reference}
+ b_Z(\omega)=
+ \left(1+\sum_{n\ge1}\prod_{i=0}^{n-1}(a_i/b_i)^2\right)^{-1}
+ \in[8/9,1].
+\end{equation}
+A terminal test makes the actual mass zero. For a \emph{reference} mass, continue \eqref{reference} on a stopped path with all subsequent ratios equal to $1/4$. Define $B_e$ as its conditional mean on the prefix $1^e0$.
+
+The numbers $B_e$ are uniformly computable from $Z,e$. The omitted product tail after $n$ terms is at most $\sum_{j>n}9^{-j}$. A finite truncation requires only a finite sum over all relevant data, including neighbouring bits that can affect the entries even when the simulated program ignores them. Continuing after a detected stop makes this computation independent of any test for eventual halting.
+
+The measured weight and the reference total are respectively
+\[
+           W_*=\sum_{e\notin K}2^{-e-1}B_e,\qquad
+           W_{\rm ref}=\sum_{e\ge0}2^{-e-1}B_e .
+\]
+The former is computable from $Z\oplus K$ and the latter from $Z$. Given $Z\oplus W_*$, subtract $W_*$ from $W_{\rm ref}$ and enumerate halting programs, adding their positive contributions. To decide input $e$, search over finite stages until the unaccounted mass is strictly below $(8/9)2^{-e-1}$. Such a stage exists by convergence and can be found by strict tests. A halt of $e$ would already have been counted by then. This recovers $K$.
+\end{proof}
+
+The lower bound on each surviving mass replaces the common normalization $3/4$ in Theorem~\ref{affine}. Allowing arbitrary extra moves or independent diagonal potentials would change the path equations.

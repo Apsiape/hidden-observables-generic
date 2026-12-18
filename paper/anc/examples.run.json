@@ -1,0 +1,136 @@
+{
+  "clock_guards": {
+    "displacements": [
+      -1,
+      0,
+      1
+    ],
+    "states_with_both_directions_checked": 33496,
+    "terminal_words": 286,
+    "words": 512
+  },
+  "ising": [
+    {
+      "deadline_comparisons": 12,
+      "matrix": [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          6
+        ]
+      ],
+      "plus_given_minus": "4/7",
+      "plus_given_plus": "6/7"
+    },
+    {
+      "deadline_comparisons": 12,
+      "matrix": [
+        [
+          5,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "plus_given_minus": "1/6",
+      "plus_given_plus": "1/3"
+    },
+    {
+      "deadline_comparisons": 12,
+      "matrix": [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "plus_given_minus": "3/5",
+      "plus_given_plus": "2/5"
+    }
+  ],
+  "kinetics": {
+    "exact_derivative_matches": 336,
+    "proxy_roots": [
+      {
+        "bracket": [
+          "52052375276176474523063212882018976557/42535295865117307932921825928971026432",
+          "26026187638088237261531606441009488279/21267647932558653966460912964485513216"
+        ],
+        "root": "1.223745461680543067089608",
+        "test_fraction": "1/8"
+      },
+      {
+        "bracket": [
+          "57781345854607624479410915930461761799/42535295865117307932921825928971026432",
+          "7222668231825953059926364491307720225/5316911983139663491615228241121378304"
+        ],
+        "root": "1.358432912700001258646684",
+        "test_fraction": "1/3"
+      },
+      {
+        "bracket": [
+          "30380979695989506546032550497594514719/21267647932558653966460912964485513216",
+          "60761959391979013092065100995189029439/42535295865117307932921825928971026432"
+        ],
+        "root": "1.428506800203291307520531",
+        "test_fraction": "7/16"
+      },
+      {
+        "bracket": [
+          "72950071584721759688369557133824849607/42535295865117307932921825928971026432",
+          "9118758948090219961046194641728106201/5316911983139663491615228241121378304"
+        ],
+        "root": "1.715047940798438148105559",
+        "test_fraction": "5/6"
+      }
+    ]
+  },
+  "mask_pairs": {
+    "dimensions": 10,
+    "logical_inputs": 4,
+    "oriented_edges": 20480,
+    "vertex_histograms_per_edge_type": 16
+  },
+  "projection": [
+    {
+      "conditional_paths": "16/21",
+      "physical_projection": "16/21",
+      "rows": 12,
+      "vary_ratios": false
+    },
+    {
+      "conditional_paths": "48/875",
+      "physical_projection": "48/875",
+      "rows": 16,
+      "vary_ratios": false
+    },
+    {
+      "conditional_paths": "64224/93925",
+      "physical_projection": "64224/93925",
+      "rows": 64,
+      "vary_ratios": false
+    },
+    {
+      "conditional_paths": "542781447248714056896959/911995187445056853822112",
+      "physical_projection": "542781447248714056896959/911995187445056853822112",
+      "rows": 64,
+      "vary_ratios": true
+    },
+    {
+      "conditional_paths": "0",
+      "physical_projection": "0",
+      "rows": 12,
+      "vary_ratios": false
+    }
+  ],
+  "scope": "finite checks only",
+  "status": "PASS"
+}
